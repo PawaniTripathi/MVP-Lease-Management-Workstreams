@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Northstar · Workplace &amp; leasing</title>
+  <link rel="stylesheet" href="/ui/home.css">
+  <link rel="stylesheet" href="/ui/lineage.css">
+  <script defer src="/ui/lineage.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="wordmark" href="/" aria-label="Northstar home"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><path fill="#087567" d="M20 0l4 15 16 5-16 4-4 16-4-16L0 20l16-5z"/><path fill="#183c44" d="M6 6l14 11L34 6 23 20l11 14-14-11L6 34l11-14z"/></svg>Northstar</a>
+  <a class="link" href="#questions">Explore questions</a>
+  <button class="link" onclick="showLineage()">Data lineage</button>
+  <a class="cta" href="/assistant">Open assistant <span>↗</span></a>
+</nav></header>
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div class="label">Workplace &amp; leasing</div>
+      <h1>Your workplace,<br><em>in focus.</em></h1>
+      <p>Compare rental costs, find underused space and check lease terms. Follow the evidence behind each answer.</p>
+      <div class="buttons">
+        <a class="cta" href="/assistant">Ask Northstar <span>→</span></a>
+        <button class="example" onclick="showLineage()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="8" width="6" height="8" rx="1"/><path d="M8 12h4V5h4m-4 7v7h4"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Try the lineage graph</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap questions" id="questions">
+    <div class="label">Start with a question</div>
+    <h2>What would you like to know?</h2>
+    <div class="topics">
+      <a href="/assistant?topic=space"><i><svg viewBox="0 0 24 24"><path d="M2 21h20M5 21V4h10v17m0-12h5v12M9 8h2m-2 4h2m-2 4h2"/></svg></i><b>Space utilisation</b>Which floors were below 50% utilisation last month?</a>
+      <a href="/assistant?topic=rent"><i><svg viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg></i><b>Rental costs</b>How does monthly rent compare across buildings?</a>
+      <a href="/assistant?topic=terms"><i><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg></i><b>Lease terms</b>What are the rent review terms for LEASE-5001?</a>
+      <a href="/assistant?topic=freshness"><i><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2"/></svg></i><b>Data freshness</b>When were our lease and occupancy records last updated?</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Northstar Financial Group <span>Access depends on your Snowflake role.</span></footer>
+</body></html>

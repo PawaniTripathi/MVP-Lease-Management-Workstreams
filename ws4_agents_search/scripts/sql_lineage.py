@@ -26,7 +26,11 @@ _SQL_KEYWORDS = {
 }
 
 _AGG_FUNCS = re.compile(
-    r"\b(SUM|AVG|COUNT|COUNT_IF|MIN|MAX|ROUND|MEDIAN|STDDEV|LISTAGG|ARRAY_AGG|COALESCE|IFF|NULLIF|DATE_TRUNC|DATEDIFF)\s*\(",
+    r"\b(SUM|AVG|COUNT|COUNT_IF|MIN|MAX|MEDIAN|STDDEV|LISTAGG|ARRAY_AGG)\s*\(",
+    re.IGNORECASE,
+)
+_SCALAR_FUNCS = re.compile(
+    r"\b(ROUND|COALESCE|IFF|NULLIF|DATE_TRUNC|DATEDIFF)\s*\(",
     re.IGNORECASE,
 )
 
@@ -801,6 +805,12 @@ def parse_sql_lineage(sql: str) -> dict[str, Any]:
         if group_bys:
             agg_items.append(f"GROUP BY {', '.join(group_bys)}")
         transformations.append({"id": f"proc-{len(transformations)}", "kind": "AGGREGATION", "items": agg_items})
+    scalar_funcs = list(dict.fromkeys(m.group(1).upper() for m in _SCALAR_FUNCS.finditer(sql_no_strings)))
+    if scalar_funcs:
+        transformations.append({
+            "id": f"proc-{len(transformations)}", "kind": "CALCULATION",
+            "items": [f"Functions: {', '.join(scalar_funcs)}"],
+        })
     if order_bys or limits:
         ord_items: list[str] = []
         if order_bys:
@@ -860,7 +870,7 @@ def parse_sql_lineage(sql: str) -> dict[str, Any]:
                 if any(u in ("WHERE", "HAVING", "QUALIFY") for u in src["usage"]) or single_source:
                     add_edge(src["id"], tx["id"])
                     matched_proc = True
-            elif kind == "AGGREGATION":
+            elif kind in ("AGGREGATION", "CALCULATION"):
                 if any(u in ("SELECT", "GROUP BY") for u in src["usage"]) or single_source:
                     add_edge(src["id"], tx["id"])
                     matched_proc = True

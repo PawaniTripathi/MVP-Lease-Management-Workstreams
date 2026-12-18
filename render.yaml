@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: northstar-workplace
+    runtime: python
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn web_trial_agent:app --app-dir ws4_agents_search/scripts --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: NORTHSTAR_HOSTED
+        value: "1"
+      - key: NORTHSTAR_PASSWORD
+        sync: false
+      - key: SNOWFLAKE_ACCOUNT
+        sync: false
+      - key: SNOWFLAKE_USER
+        sync: false
+      - key: SNOWFLAKE_PASSWORD
+        sync: false
+      - key: SNOWFLAKE_ROLE
+        value: ROLE_WS4_AGENTS
+      - key: GEMINI_API_KEY
+        sync: false

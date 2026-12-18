@@ -1,0 +1,93 @@
+dialog.flow {
+  --ink:#173640;--line:#d6e4e4;--green:#096c61;
+  width:min(1370px,96vw);height:min(900px,93dvh);max-width:100vw;max-height:100dvh;
+  border:none;padding:0;border-radius:20px;background:white;color:var(--ink);overflow:hidden;
+  font:14px "Segoe UI",sans-serif;box-shadow:0 30px 90px #06293440;
+}
+.flow[open]{display:flex;flex-direction:column}
+.flow::backdrop{background:#09272fd6;backdrop-filter:blur(5px)}
+.flow *{box-sizing:border-box;scrollbar-width:thin}
+.flow button,.flow select{border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;padding:9px 13px;font:600 13px "Segoe UI",sans-serif;cursor:pointer;box-shadow:none}
+.flow button:hover,.flow select:hover{background:#e3f3ef;color:#075c52}
+.flow button:disabled{opacity:.5;cursor:default}
+.flow button:focus-visible,.flow select:focus-visible{outline:2px solid #128f80;outline-offset:-2px}
+.flow [hidden]{display:none!important}
+.flowHead,.flowTools,.scaleTools,.switch{display:flex;align-items:center;gap:12px}
+.flowHead{padding:19px 24px;border-bottom:1px solid var(--line)}
+.flowHead>div{margin-right:auto}
+.flow small{display:block;color:#557077;font:650 11px "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.3px}
+.flow h2{font-size:25px;letter-spacing:-.7px;line-height:1.25;margin:3px 0 0}
+.flow .dismiss{font-size:24px;padding:0;width:38px;height:38px}
+.flow select{max-width:32vw;text-overflow:ellipsis}
+.flowContent{display:flex;flex:1;min-height:0;flex-direction:column;position:relative}
+.flowStatus{margin:auto;padding:22px;overflow-wrap:anywhere}
+.flowTools{padding:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.flow .switch{border-radius:10px;gap:2px;background:#edf3f4;padding:3px}
+.flow .switch button{border:0;background:none;padding:8px 13px}
+.flow .switch [aria-pressed=true]{background:#103940;color:white}
+.flow .origin{font-size:12px;color:#17695e}
+.flow .scaleTools{margin-left:auto;gap:3px}
+.flow .scaleTools button{padding:8px 12px}
+.flow .scaleTools button:nth-child(odd){font-size:18px;padding:5px 11px}
+.flow .sqlBtn{color:var(--green)}
+.flow .graphPort{flex:1;min-height:0;overflow:auto;display:flex;background:radial-gradient(#d4e1e2 .95px,transparent 1px) 0 0/18px 18px,#f4f8f9;cursor:grab}
+.flow .graphPort:active{cursor:grabbing}
+.graphSize{margin:auto;flex:none;position:relative;overflow:hidden}
+.graphStage{position:absolute;top:0;left:0;display:flex;align-items:stretch;gap:94px;padding:32px;width:max-content;transform-origin:top left}
+.flow .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wire{stroke:#378e83;fill:none;stroke-width:2;marker-end:url(#tip)}
+.wire.faint{opacity:.18}
+.flow .lane{--tint:#e5efff;--tone:#295ea0;display:flex;flex-direction:column;position:relative;width:260px;justify-content:center;gap:20px;padding-top:38px}
+.flow .step{--tint:#eeeafd;--tone:#6746a7}
+.flow .middle{--tint:#fff0d9;--tone:#885318}
+.flow .result{--tint:#dbf4eb;--tone:#096c57}
+.flow .lane>small{position:absolute;top:0;left:0;color:var(--tone);background:#f4f8f9;padding:4px}
+.flowCard{border-radius:14px;background:white;box-shadow:0 6px 15px #1436320c;border:1px solid #cddbdd;overflow:hidden}
+.flowCard.picked{outline:2px solid var(--tone)}
+.flow .flowCard>*{display:flex;align-items:center;justify-content:space-between;width:100%;border:none;text-align:left;border-radius:0;padding:12px 15px;white-space:normal;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;gap:8px}
+.flow .flowCard .nodeTitle{display:block;background:var(--tint);font:650 15px "Segoe UI",sans-serif;color:var(--tone);padding:16px}
+.flow .nodeTitle small{color:inherit;font-size:10px;margin-bottom:5px}
+.flow .flowCard .nodeTitle:hover{filter:brightness(.96)}
+.flow .flowCard .flowField{border-top:1px solid #e9efef}
+.flow .flowField span{font-size:11px;color:var(--tone);max-width:40%}
+.flow .flowInfo{border-top:1px solid var(--line);padding:16px 24px 22px;max-height:26%;overflow:auto;overflow-wrap:anywhere}
+.flowInfo strong{font-size:16px}
+.flowInfo>div{display:flex;gap:14px 32px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.flowInfo small{margin-bottom:5px;font-size:10px}
+.flow .sqlView{position:absolute;inset:0;background:#122f39;color:white;padding:24px;overflow:auto}
+.flow .sqlView pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ceeee4;line-height:1.65;font-size:14px}
+.flowContent:has(.sqlView:not([hidden])) .flowTools{position:relative;z-index:2;background:white}
+.flowContent:has(.sqlView:not([hidden])) .graphPort,.flowContent:has(.sqlView:not([hidden])) .flowInfo{display:none}
+.flowContent .sqlView:not([hidden]){position:static;flex:1}
+.flow .graphStage.vertical{flex-direction:column;gap:48px;padding:20px}
+.flow .vertical .lane{padding-top:0}
+.flow .vertical .lane>small{position:static;align-self:flex-start;margin-bottom:-12px}
+@media(max-width:850px){
+  dialog.flow{width:100vw;height:100dvh;border-radius:0}
+  .flowHead,.flowTools{padding:10px 12px;gap:7px}
+  .flow h2{font-size:20px}
+  .flow small{font-size:9px}
+  .flow .origin{display:none}
+  .flow .scaleTools{margin:0}
+  .flow .sqlBtn{margin-left:auto}
+  .flow .flowInfo{padding:12px;max-height:23%}
+  .flow .fieldChoice{max-width:100%;width:100%;order:3}
+  .flow .flowInfo>div{gap:9px 15px}
+  .flow .switch button,.flow .scaleTools button,.flow .sqlBtn{font-size:12px;padding:7px 10px}
+}
+
+.flow .flowCard.dense .flowField{padding:5px 12px;font-size:12px}
+.flow .flowField span{flex-shrink:0}
+.flow .flowCard .nodeTitle{overflow-wrap:anywhere;font-size:14px}
+.flow .graphPort{scrollbar-width:thin}
+.flow .graphPort::-webkit-scrollbar,.flow .flowInfo::-webkit-scrollbar{display:block;width:7px;height:7px}
+.flow ::-webkit-scrollbar-thumb{background:#98afaf;border-radius:9px}
+@media(max-width:655px){
+  .flow .vertical .lane{gap:12px}
+  .flow .vertical .lane>small{margin-bottom:-8px}
+  .flow .vertical .flowCard .nodeTitle{padding:10px}
+  .flow .vertical .flowField,.flow .vertical code{padding:8px 10px}
+  .flow .graphStage.vertical{gap:26px}
+  .flow .scaleTools{order:2}
+  .flow .sqlBtn{order:1}
+}
